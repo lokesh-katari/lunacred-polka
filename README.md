@@ -1,82 +1,124 @@
-# 🏗 Scaffold-ETH 2
+# LunaCred
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+## Introduction
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+Lunacred is a decentralized staking and trust-based DApp built on the Moonbeam parachain. The platform allows users to build their credibility by staking tokens and receiving stakes from others, enabling a social-proof-based ranking system. Quadratic voting mechanisms are employed to ensure that a greater number of backers contribute more to a user's credibility score rather than just the volume of tokens staked.
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+### 🌐 [Try Live Demo](https://lunacred.vercel.app/)
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## Features Planned for the Hackathon
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+1. **Credibility Staking**:
 
-## Requirements
+   - Users can stake DEV tokens (Moonbase Alpha testnet) on other users to increase their credibility score
+   - Quadratic voting mechanism: Credibility points are calculated as the square root of staked tokens
+   - Weekly rewards distribution based on credibility scores
 
-Before you begin, you need to install the following tools:
+2. **User Interface**:
 
-- [Node (>= v18.18)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+   - Stake/Unstake interface
+   - Display of user's rank, available DEV, locked DEV, and credibility staking rewards
+   - Credibility score display with weekly yield information
+   - Table showing address interactions, stakes, and credibility points
 
-## Quickstart
+3. **Token Economy Integration**:
 
-To get started with Scaffold-ETH 2, follow the steps below:
+   - Full integration with Moonbase Alpha's DEV tokens for staking and rewards
+   - Testnet faucet integration for easy onboarding
 
-1. Clone this repo & install dependencies
+4. **Decentralized Governance**:
 
-```
-git clone https://github.com/scaffold-eth/scaffold-eth-2.git
-cd scaffold-eth-2
-yarn install
-```
+   - Governance tools using credibility scores for community-driven trust
 
-2. Run a local network in the first terminal:
+5. **Smart Contract Development**:
+   - Core smart contracts for staking, credibility scoring, and reward distribution
 
-```
-yarn chain
-```
+## How Credibility Staking Works
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `hardhat.config.ts`.
+1. Users stake DEV tokens on other users' addresses to boost their credibility
+2. Credibility points are calculated using a quadratic voting system:
+   - When a user stakes 25 DEV tokens, the recipient gains √25 = 5 credibility points
+   - This system rewards having more supporters over larger individual stakes
+3. Weekly rewards are distributed based on credibility scores
+4. Users can claim their rewards, which are a percentage of their CRED score
 
-3. On a second terminal, deploy the test contract:
+## Architecture
 
-```
-yarn deploy
-```
+LunaCred follows a typical DApp architecture, consisting of:
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+1. **Smart Contracts**: Written in Solidity, deployed on the Moonbase Alpha testnet
+2. **Frontend**: React-based user interface with features for staking, unstaking, and viewing credibility scores
+3. **Web3 Integration**: Using Ethers.js for blockchain interactions
+4. **Moonbase Alpha**: Development and testing on Moonbeam's testnet
 
-4. On a third terminal, start your NextJS app:
+![LunaCred Architecture](./doc/architecture.png)
 
-```
-yarn start
-```
+## Schedule
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+| Phase               | Timeline | Deliverables                                  |
+| ------------------- | -------- | --------------------------------------------- |
+| Research & Planning | Week 1   | Architecture design, token economics planning |
+| Development         | Week 2-3 | Smart contracts, frontend implementation      |
+| Testing             | Week 4   | Testnet deployment, bug fixes                 |
+| Final Release       | Week 5   | Documentation, community onboarding           |
 
-**What's next**:
+## Team Members
 
-- Edit your smart contract `YourContract.sol` in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
-- Edit your smart contract test in: `packages/hardhat/test`. To run test use `yarn hardhat:test`
-- You can add your Alchemy API Key in `scaffold.config.ts` if you want more reliability in your RPC requests.
+| Name    | Role                     | Social                                            |
+| ------- | ------------------------ | ------------------------------------------------- |
+| Shankar | Smart Contract Developer | [@shankarlive](https://x.com/shankarlive)         |
+| Vivek   | Full Stack Developer     | [@VivekJami4](https://x.com/VivekJami4)           |
+| Lokesh  | Full Stack Developer     | [@lokeshkatari921](https://x.com/lokeshkatari921) |
+| harish  | UI/UX Developer          | [@harris_defi](https://x.com/harris_defi)         |
 
-## Documentation
+## Demo Materials
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+### 📊 [View Presentation](https://drive.google.com/file/d/1IM00LeviusqMytLnfKTJ5RFr3pDzyUdZ/view?usp=sharing)
 
-## Contributing to Scaffold-ETH 2
+### 🌐 [Try Live Demo](https://lunacred.vercel.app/)
 
-We welcome contributions to Scaffold-ETH 2!
+![alt text](image-2.png)
+![alt text](image.png)
+![alt text](image-1.png)
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+## Future Scope
+
+LunaCred has significant potential for implementation across various organizational structures:
+
+### 1. DAO Integration
+
+- Credibility-weighted voting systems
+- Trust-based proposal submissions
+- Automated role assignments
+
+### 2. Corporate Implementation
+
+- Team member reputation tracking
+- Performance-based incentives
+- Cross-team collaboration metrics
+
+### 3. DeFi Applications
+
+- Trust-based lending protocols
+- Reputation-weighted liquidity pools
+- Social-backed yield farming
+
+### 4. Community Governance
+
+- Reputation-based moderation
+- Trust-weighted voting power
+- Community role progression
+
+The platform's unique approach to quantifying trust through token staking and quadratic voting creates a foundation for fair and transparent reputation building in web3 communities.
+
+## Getting Started
+
+1. Connect to Moonbase Alpha testnet
+2. Get DEV tokens from the [Moonbase Alpha Faucet](https://faucet.moonbeam.network)
+3. Connect your wallet to LunaCred
+4. Start staking and building your credibility!
+
+## Contact & Support
+
+- Community: [Twitter / X](https://x.com/luna_cred)
