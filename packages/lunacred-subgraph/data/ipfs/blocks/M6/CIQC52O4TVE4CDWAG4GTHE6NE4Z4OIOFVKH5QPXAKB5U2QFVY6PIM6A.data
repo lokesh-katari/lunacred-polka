@@ -1,0 +1,46 @@
+
+Å½dataSources:
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmaHhRw7yjZSyg9USvTfLoK4o7ehhiJccPw6kCx22U55s3
+          name: LunaCred
+      apiVersion: 0.0.7
+      entities:
+        - CredibilityUpdated
+        - Deposit
+        - RoleAdminChanged
+        - RoleGranted
+        - RoleRevoked
+        - withdrawal
+      eventHandlers:
+        - event: 'CredibilityUpdated(indexed address,uint256)'
+          handler: handleCredibilityUpdated
+        - event: 'Deposit(indexed address,indexed address,uint256,uint256)'
+          handler: handleDeposit
+        - event: 'RoleAdminChanged(indexed bytes32,indexed bytes32,indexed bytes32)'
+          handler: handleRoleAdminChanged
+        - event: 'RoleGranted(indexed bytes32,indexed address,indexed address)'
+          handler: handleRoleGranted
+        - event: 'RoleRevoked(indexed bytes32,indexed address,indexed address)'
+          handler: handleRoleRevoked
+        - event: 'withdrawal(indexed address,indexed address,uint256)'
+          handler: handlewithdrawal
+      file:
+        /: /ipfs/QmQgorgHCDhuPBzZkPamETmdeQAU7zgEYCDBUPFfYqfsgs
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: LunaCred
+    network: mbase
+    source:
+      abi: LunaCred
+      address: '0x91695a2B145c1e15b1e51b52d555aD0d763275fD'
+      startBlock: 9100188
+indexerHints:
+  prune: auto
+schema:
+  file:
+    /: /ipfs/QmWZBuduVspr7WgR5nQX1KHjt7UkcYge3ijtQNHqqfxPW2
+specVersion: 1.0.0
+½
