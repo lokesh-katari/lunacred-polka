@@ -118,7 +118,3 @@ The platform's unique approach to quantifying trust through token staking and qu
 2. Get DEV tokens from the [Moonbase Alpha Faucet](https://faucet.moonbeam.network)
 3. Connect your wallet to LunaCred
 4. Start staking and building your credibility!
-
-## Contact & Support
-
-- Community: [Twitter / X](https://x.com/luna_cred)
